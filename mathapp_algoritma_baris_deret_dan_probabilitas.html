@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathApp — Algoritma, Baris &amp; Deret, dan Probabilitas</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand: #4d6cca;
+      --brand-active: #587ae0;
+      --brand-dark: #3b56aa;
+      --teal: #006666;
+    }
+    html, body {
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+    .nav-btn {
+      transition: background-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+    }
+    .nav-btn.active {
+      background-color: var(--brand-active);
+      box-shadow: inset 4px 0 0 #ffffff, 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+    .subtab-btn {
+      transition: all 0.18s ease;
+    }
+    .subtab-btn.active {
+      background-color: #ffffff;
+      color: var(--brand-dark);
+      box-shadow: 0 2px 8px rgba(77, 108, 202, 0.16);
+    }
+    .panel-section {
+      animation: fadeSlide 0.22s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .bar-item {
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+    .toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Mobile Top Header -->
+  <header class="lg:hidden bg-[#4d6cca] text-white sticky top-0 z-30 shadow-md">
+    <div class="px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center">
+          <i data-lucide="sigma" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base font-extrabold tracking-wide leading-tight">MATH APP</h1>
+          <p class="text-[11px] text-blue-100 leading-tight">Kelompok 2 • Versi Web</p>
+        </div>
+      </div>
+      <span class="text-[11px] font-medium bg-white/15 px-2.5 py-1 rounded-full">Java → Web</span>
+    </div>
+    <nav class="flex overflow-x-auto border-t border-white/15 bg-[#4462bc] no-scrollbar" aria-label="Navigasi utama">
+      <button type="button" data-nav="algoritma" class="mobile-nav-btn flex-1 min-w-[96px] py-2.5 px-2 text-xs font-semibold flex flex-col items-center gap-1 border-b-2 border-white bg-[#587ae0]">
+        <i data-lucide="cpu" class="w-4 h-4"></i>
+        <span>Algoritma</span>
+      </button>
+      <button type="button" data-nav="baris" class="mobile-nav-btn flex-1 min-w-[108px] py-2.5 px-2 text-xs font-semibold flex flex-col items-center gap-1 border-b-2 border-transparent text-blue-100">
+        <i data-lucide="list-ordered" class="w-4 h-4"></i>
+        <span>Baris &amp; Deret</span>
+      </button>
+      <button type="button" data-nav="probabilitas" class="mobile-nav-btn flex-1 min-w-[96px] py-2.5 px-2 text-xs font-semibold flex flex-col items-center gap-1 border-b-2 border-transparent text-blue-100">
+        <i data-lucide="percent" class="w-4 h-4"></i>
+        <span>Probabilitas</span>
+      </button>
+      <button type="button" data-nav="profil" class="mobile-nav-btn flex-1 min-w-[80px] py-2.5 px-2 text-xs font-semibold flex flex-col items-center gap-1 border-b-2 border-transparent text-blue-100">
+        <i data-lucide="users" class="w-4 h-4"></i>
+        <span>Profil</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Desktop Sidebar -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-[#4d6cca] text-white min-h-screen sticky top-0 shadow-xl">
+    <div class="p-6 border-b border-white/15">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center shadow-inner">
+          <i data-lucide="sigma" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-wider leading-tight">MATH APP</h1>
+          <p class="text-xs text-blue-100">Kalkulator &amp; Algoritma</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 py-4 space-y-1" aria-label="Menu samping">
+      <button type="button" data-nav="algoritma" class="nav-btn active w-full px-6 py-3.5 flex items-center gap-3.5 text-sm font-semibold text-left hover:bg-[#587ae0]/90">
+        <i data-lucide="cpu" class="w-5 h-5 shrink-0"></i>
+        <span>Algoritma</span>
+      </button>
+      <button type="button" data-nav="baris" class="nav-btn w-full px-6 py-3.5 flex items-center gap-3.5 text-sm font-semibold text-left hover:bg-[#587ae0]/90">
+        <i data-lucide="list-ordered" class="w-5 h-5 shrink-0"></i>
+        <span>Baris dan Deret</span>
+      </button>
+      <button type="button" data-nav="probabilitas" class="nav-btn w-full px-6 py-3.5 flex items-center gap-3.5 text-sm font-semibold text-left hover:bg-[#587ae0]/90">
+        <i data-lucide="percent" class="w-5 h-5 shrink-0"></i>
+        <span>Probabilitas</span>
+      </button>
+      <button type="button" data-nav="profil" class="nav-btn w-full px-6 py-3.5 flex items-center gap-3.5 text-sm font-semibold text-left hover:bg-[#587ae0]/90">
+        <i data-lucide="users" class="w-5 h-5 shrink-0"></i>
+        <span>Profil</span>
+      </button>
+    </nav>
+
+    <div class="p-5 border-t border-white/15 text-xs text-blue-100 space-y-1.5">
+      <p class="font-semibold text-white">Kelompok 2 • Matematika Diskrit</p>
+      <p class="leading-relaxed opacity-90">Adaptasi web dari proyek Java Swing (NetBeans) di GitHub.</p>
+      <a href="https://github.com/ayuprmts/MathApp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-white/95 hover:text-white underline underline-offset-2 pt-1">
+        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        <span>ayuprmts/MathApp</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto">
+
+    <!-- ==================== PANEL: ALGORITMA ==================== -->
+    <section id="panel-algoritma" class="panel-section space-y-6">
+      <div class="bg-gradient-to-r from-[#4d6cca] to-[#3b56aa] rounded-2xl p-6 text-white shadow-lg shadow-blue-900/10">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full mb-2">Menu Algoritma</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Algoritma Matematika Diskrit</h2>
+            <p class="text-sm text-blue-100 mt-1.5 max-w-2xl">
+              Algoritma merupakan prosedur yang mengikuti serangkaian langkah sistematis yang mengarah pada jawaban yang diinginkan.
+            </p>
+          </div>
+          <div class="hidden sm:flex w-14 h-14 rounded-2xl bg-white/15 items-center justify-center shrink-0">
+            <i data-lucide="binary" class="w-8 h-8"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-tabs Algoritma -->
+      <div class="bg-slate-200/75 p-1.5 rounded-xl flex flex-wrap gap-1.5">
+        <button type="button" data-algo-tab="bubblesort" class="subtab-btn active flex-1 min-w-[120px] py-2.5 px-4 rounded-lg text-sm font-semibold text-slate-600 flex items-center justify-center gap-2">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Bubble Sort</span>
+        </button>
+        <button type="button" data-algo-tab="euclidean" class="subtab-btn flex-1 min-w-[140px] py-2.5 px-4 rounded-lg text-sm font-semibold text-slate-600 flex items-center justify-center gap-2">
+          <i data-lucide="divide" class="w-4 h-4"></i>
+          <span>Algoritma Euclidean</span>
+        </button>
+        <button type="button" data-algo-tab="kuadrat" class="subtab-btn flex-1 min-w-[120px] py-2.5 px-4 rounded-lg text-sm font-semibold text-slate-600 flex items-center justify-center gap-2">
+          <i data-lucide="superscript" class="w-4 h-4"></i>
+          <span>Mencari Kuadrat</span>
+        </button>
+      </div>
+
+      <!-- Sub-panel: Bubble Sort -->
+      <div id="algo-bubblesort" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-7 space-y-5">
+        <div>
+          <h3 class="text-xl font-bold text-slate-900">Bubble Sort</h3>
+          <p class="text-sm text-slate-500 mt-1">
+            Algoritma pengurutan data menggunakan metode perbandingan untuk menyusun elemen dalam urutan menaik atau menurun.
+          </p>
+        </div>
+
+        <form id="form-bubblesort" class="space-y-4">
+          <div>
+            <label for="bs-input" class="block text-sm font-semibold text-slate-700 mb-1.5">Masukkan angka yang akan diurutkan (pisahkan dengan koma)</label>
+            <input id="bs-input" type="text" value="34, 12, 5, 66, 1, 28" placeholder="Contoh: 34, 12, 5, 66, 1" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d6cca] focus:border-[#4d6cca]" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="bs-order" aria-label="Urutan pengurutan" class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-[#4d6cca]">
+              <option value="asc">Menaik (Ascending)</option>
+              <option value="desc">Menurun (Descending)</option>
+            </select>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#4d6cca] hover:bg-[#3b56aa] text-white text-sm font-semibold shadow-sm inline-flex items-center gap-2 transition">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              <span>Submit</span>
+            </button>
+            <button type="button" id="bs-random" class="px-4 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#3b56aa] text-sm font-semibold inline-flex items-center gap-2 transition">
+              <i data-lucide="shuffle" class="w-4 h-4"></i>
+              <span>Acak Angka</span>
+            </button>
+            <button type="button" id="bs-clear" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold inline-flex items-center gap-2 transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>Clear</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="bs-error" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3"></div>
+
+        <div id="bs-result-area" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+          <div class="sm:col-span-2 rounded-xl bg-blue-50/80 border border-blue-100 p-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#3b56aa]">Hasil angka yang sudah diurutkan</p>
+            <p id="bs-output" class="text-lg font-bold text-slate-900 mt-1 break-words">—</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 flex flex-col justify-center">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total angka yang diurutkan</p>
+            <div class="flex items-baseline gap-3 mt-1">
+              <p id="bs-total" class="text-2xl font-extrabold text-[#4d6cca]">—</p>
+              <span id="bs-swaps" class="text-xs font-medium text-slate-500">0 swap</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="bs-chart-wrap" class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Visualisasi Hasil Urutan</p>
+          <div id="bs-bars" class="h-36 flex items-end justify-center gap-2 pt-4 px-2"></div>
+        </div>
+
+        <div id="bs-steps-wrap" class="rounded-xl border border-slate-200 p-4 space-y-2">
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Ringkasan Langkah Tiap Pass</p>
+          <div id="bs-steps" class="space-y-1.5 max-h-48 overflow-y-auto text-xs font-mono text-slate-700"></div>
+        </div>
+      </div>
+
+      <!-- Sub-panel: Algoritma Euclidean -->
+      <div id="algo-euclidean" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-7 space-y-5">
+        <div>
+          <h3 class="text-xl font-bold text-slate-900">Algoritma Euclidean (FPB)</h3>
+          <p class="text-sm text-slate-500 mt-1">
+            Mencari Faktor Persekutuan Terbesar (FPB) dari dua bilangan bulat menggunakan pembagian sisa (modulo) secara berulang hingga sisa bernilai 0.
+          </p>
+        </div>
+
+        <form id="form-euclidean" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="euc-a" class="block text-sm font-semibold text-slate-700 mb-1.5">Masukkan nilai pertama (a)</label>
+              <input id="euc-a" type="number" step="1" value="48" placeholder="Contoh: 48" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d6cca]" />
+            </div>
+            <div>
+              <label for="euc-b" class="block text-sm font-semibold text-slate-700 mb-1.5">Masukkan nilai kedua (b)</label>
+              <input id="euc-b" type="number" step="1" value="18" placeholder="Contoh: 18" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d6cca]" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#4d6cca] hover:bg-[#3b56aa] text-white text-sm font-semibold shadow-sm inline-flex items-center gap-2 transition">
+              <i data-lucide="calculator" class="w-4 h-4"></i>
+              <span>Submit</span>
+            </button>
+            <button type="button" id="euc-clear" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold inline-flex items-center gap-2 transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>Clear</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="euc-error" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3"></div>
+
+        <div id="euc-result-area" class="rounded-xl bg-blue-50/80 border border-blue-100 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <p class="text-sm font-medium text-slate-700">
+            Hasil FPB dari <span id="euc-out-a" class="font-bold text-slate-900">—</span> dan <span id="euc-out-b" class="font-bold text-slate-900">—</span> adalah
+          </p>
+          <p id="euc-output" class="text-3xl font-extrabold text-[#4d6cca]">—</p>
+        </div>
+
+        <div id="euc-steps-wrap" class="rounded-xl border border-slate-200 p-4 space-y-2">
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Langkah Pembagian Modulo</p>
+          <div id="euc-steps" class="space-y-1.5 text-sm font-mono text-slate-700"></div>
+        </div>
+      </div>
+
+      <!-- Sub-panel: Mencari Kuadrat -->
+      <div id="algo-kuadrat" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-7 space-y-5">
+        <div>
+          <h3 class="text-xl font-bold text-slate-900">Mencari Kuadrat</h3>
+          <p class="text-sm text-slate-500 mt-1">
+            Menghitung nilai pangkat dua suatu bilangan dengan mengalikan bilangan tersebut dengan dirinya sendiri (<span class="font-mono font-semibold text-slate-700">n² = n × n</span>).
+          </p>
+        </div>
+
+        <form id="form-kuadrat" class="space-y-4">
+          <div class="max-w-md">
+            <label for="sq-input" class="block text-sm font-semibold text-slate-700 mb-1.5">Masukkan angka yang akan dicari hasil kuadratnya</label>
+            <input id="sq-input" type="number" step="any" value="12" placeholder="Contoh: 12" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d6cca]" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#4d6cca] hover:bg-[#3b56aa] text-white text-sm font-semibold shadow-sm inline-flex items-center gap-2 transition">
+              <i data-lucide="search" class="w-4 h-4"></i>
+              <span>Cari</span>
+            </button>
+            <button type="button" id="sq-clear" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold inline-flex items-center gap-2 transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>Cari lagi</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="sq-error" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3"></div>
+
+        <div id="sq-result-area" class="rounded-xl bg-blue-50/80 border border-blue-100 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <p class="text-sm font-medium text-slate-700">
+              Hasil kuadrat dari <span id="sq-out-n" class="font-bold text-slate-900">—</span> adalah
+            </p>
+            <p id="sq-formula" class="text-xs font-mono text-slate-500 mt-1">—</p>
+          </div>
+          <p id="sq-output" class="text-3xl font-extrabold text-[#4d6cca]">—</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL: BARIS DAN DERET ==================== -->
+    <section id="panel-baris" class="hidden panel-section space-y-6">
+      <div class="bg-gradient-to-r from-[#4d6cca] to-[#3b56aa] rounded-2xl p-6 text-white shadow-lg shadow-blue-900/10">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full mb-2">Menu Baris dan Deret</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Baris dan Deret Aritmatika</h2>
+            <p class="text-sm text-blue-100 mt-1.5 max-w-2xl">
+              Barisan adalah kelompok bilangan berurutan dengan selisih dua suku berurutan yang tetap, sedangkan deret adalah jumlah dari suku-suku pada barisan tersebut.
+            </p>
+          </div>
+          <div class="hidden sm:flex w-14 h-14 rounded-2xl bg-white/15 items-center justify-center shrink-0">
+            <i data-lucide="trending-up" class="w-8 h-8"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-tabs Baris & Deret -->
+      <div class="bg-slate-200/75 p-1.5 rounded-xl flex flex-wrap gap-1.5">
+        <button type="button" data-baris-tab="barisan" class="subtab-btn active flex-1 min-w-[140px] py-2.5 px-4 rounded-lg text-sm font-semibold text-slate-600 flex items-center justify-center gap-2">
+          <i data-lucide="list-ordered" class="w-4 h-4"></i>
+          <span>Baris Aritmatika</span>
+        </button>
+        <button type="button" data-baris-tab="deret" class="subtab-btn flex-1 min-w-[140px] py-2.5 px-4 rounded-lg text-sm font-semibold text-slate-600 flex items-center justify-center gap-2">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>Deret Aritmatika</span>
+        </button>
+      </div>
+
+      <!-- Sub-panel: Baris Aritmatika -->
+      <div id="baris-barisan" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">Baris Aritmatika</h3>
+            <p class="text-sm text-slate-500 mt-1">Menampilkan urutan suku-suku dari nilai awal hingga suku ke-n.</p>
+          </div>
+          <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 px-3.5 py-2 rounded-xl text-sm shrink-0">
+            <span class="text-slate-500 font-medium">Rumus:</span>
+            <span class="font-mono font-bold text-[#3b56aa]">Uₙ = a + (n − 1)b</span>
+          </div>
+        </div>
+
+        <form id="form-barisan" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="br-a" class="block text-sm font-semibold text-slate-700 mb-1.5">Nilai awal (a)</label>
+              <input id="br-a" type="number" step="any" value="3" placeholder="Contoh: 3" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d6cca]" />
+            </div>
+            <div>
+              <label for="br-b" class="block text-sm font-semibold text-slate-700 mb-1.5">Beda (b)</label>
+              <input id="br-b" type="number" step="any" value="4" placeholder="Contoh: 4" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d6cca]" />
+            </div>
+            <div>
+              <label for="br-n" class="block text-sm font-semibold text-slate-700 mb-1.5">Jumlah elemen (n)</label>
+              <input id="br-n" type="number" step="1" min="1" max="500" value="8" placeholder="Contoh: 8" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d6cca]" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#4d6cca] hover:bg-[#3b56aa] text-white text-sm font-semibold shadow-sm inline-flex items-center gap-2 transition">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              <span>Submit</span>
+            </button>
+            <button type="button" id="br-clear" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold inline-flex items-center gap-2 transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>Clear</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="br-error" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3"></div>
+
+        <div id="br-result-area" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="sm:col-span-2 rounded-xl bg-blue-50/80 border border-blue-100 p-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#3b56aa]">Hasilnya adalah</p>
+              <p id="br-output" class="text-base font-bold text-slate-900 mt-1.5 break-words leading-relaxed">—</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 flex flex-col justify-center">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Suku terakhir (Uₙ)</p>
+              <p id="br-last" class="text-2xl font-extrabold text-[#4d6cca] mt-1">—</p>
+              <p id="br-formula" class="text-[11px] font-mono text-slate-500 mt-1">—</p>
+            </div>
+          </div>
+          <div id="br-chips" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Sub-panel: Deret Aritmatika -->
+      <div id="baris-deret" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">Deret Aritmatika</h3>
+            <p class="text-sm text-slate-500 mt-1">Menghitung jumlah total seluruh suku pada barisan aritmatika.</p>
+          </div>
+          <div class="inline-flex flex-col sm:items-end gap-0.5 bg-blue-50 border border-blue-100 px-3.5 py-2 rounded-xl text-xs shrink-0">
+            <span class="font-mono font-bold text-[#3b56aa]">Uₙ = a + (n − 1)b</span>
+            <span class="font-mono font-bold text-[#3b56aa]">Sₙ = n/2 × (a + Uₙ)</span>
+          </div>
+        </div>
+
+        <form id="form-deret" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="dr-a" class="block text-sm font-semibold text-slate-700 mb-1.5">Nilai awal (a)</label>
+              <input id="dr-a" type="number" step="any" value="2" placeholder="Contoh: 2" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d6cca]" />
+            </div>
+            <div>
+              <label for="dr-b" class="block text-sm font-semibold text-slate-700 mb-1.5">Beda (b)</label>
+              <input id="dr-b" type="number" step="any" value="3" placeholder="Contoh: 3" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d6cca]" />
+            </div>
+            <div>
+              <label for="dr-n" class="block text-sm font-semibold text-slate-700 mb-1.5">Jumlah elemen (n)</label>
+              <input id="dr-n" type="number" step="1" min="1" max="500" value="6" placeholder="Contoh: 6" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d6cca]" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#4d6cca] hover:bg-[#3b56aa] text-white text-sm font-semibold shadow-sm inline-flex items-center gap-2 transition">
+              <i data-lucide="play" class="w-4 h-4"></i>
+              <span>Submit</span>
+            </button>
+            <button type="button" id="dr-clear" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold inline-flex items-center gap-2 transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>Clear</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="dr-error" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3"></div>
+
+        <div id="dr-result-area" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="sm:col-span-2 rounded-xl bg-blue-50/80 border border-blue-100 p-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#3b56aa]">Deret Suku-suku</p>
+            <p id="dr-output" class="text-base font-bold text-slate-900 mt-1.5 break-words leading-relaxed">—</p>
+            <p id="dr-formula" class="text-xs font-mono text-slate-500 mt-2">—</p>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 flex flex-col justify-center">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Jumlah Total (Sₙ)</p>
+            <p id="dr-sum" class="text-3xl font-extrabold text-[#4d6cca] mt-1">—</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL: PROBABILITAS ==================== -->
+    <section id="panel-probabilitas" class="hidden panel-section space-y-6">
+      <div class="bg-gradient-to-r from-[#4d6cca] to-[#3b56aa] rounded-2xl p-6 text-white shadow-lg shadow-blue-900/10">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider bg-white/20 px-2.5 py-1 rounded-full mb-2">Menu Probabilitas</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Kalkulator Probabilitas</h2>
+            <p class="text-sm text-blue-100 mt-1.5 max-w-2xl">
+              Menghitung peluang terjadinya suatu kejadian berdasarkan perbandingan jumlah kejadian yang diharapkan terhadap jumlah seluruh percobaan.
+            </p>
+          </div>
+          <div class="hidden sm:flex w-14 h-14 rounded-2xl bg-white/15 items-center justify-center shrink-0">
+            <i data-lucide="dices" class="w-8 h-8"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-7 space-y-6">
+        <div class="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 px-3.5 py-2 rounded-xl text-sm">
+          <span class="text-slate-500 font-medium">Rumus:</span>
+          <span class="font-mono font-bold text-[#3b56aa]">P(A) = Jumlah Kejadian / Jumlah Percobaan</span>
+        </div>
+
+        <form id="form-probabilitas" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="pr-kejadian" class="block text-sm font-semibold text-slate-700 mb-1.5">Jumlah Kejadian</label>
+              <input id="pr-kejadian" type="number" step="1" min="0" value="3" placeholder="Contoh: 3" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d6cca]" />
+            </div>
+            <div>
+              <label for="pr-percobaan" class="block text-sm font-semibold text-slate-700 mb-1.5">Jumlah Percobaan</label>
+              <input id="pr-percobaan" type="number" step="1" min="1" value="6" placeholder="Contoh: 6" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4d6cca]" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#4d6cca] hover:bg-[#3b56aa] text-white text-sm font-semibold shadow-sm inline-flex items-center gap-2 transition">
+              <i data-lucide="calculator" class="w-4 h-4"></i>
+              <span>Hitung</span>
+            </button>
+            <button type="button" id="pr-clear" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold inline-flex items-center gap-2 transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span>Clear</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="pr-error" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3"></div>
+
+        <div id="pr-result-area" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="rounded-xl bg-blue-50/80 border border-blue-100 p-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#3b56aa]">Hasilnya adalah (Desimal)</p>
+              <p id="pr-output" class="text-3xl font-extrabold text-[#4d6cca] mt-1">—</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Persentase</p>
+              <p id="pr-percent" class="text-3xl font-extrabold text-slate-800 mt-1">—</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pecahan Sederhana</p>
+              <p id="pr-fraction" class="text-3xl font-extrabold text-slate-800 mt-1">—</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+              <span>Skala Peluang</span>
+              <span id="pr-label-scale">0% — 100%</span>
+            </div>
+            <div class="w-full h-4 rounded-full bg-slate-200 overflow-hidden">
+              <div id="pr-bar" class="h-full rounded-full bg-gradient-to-r from-[#4d6cca] to-[#006666] transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-400 font-medium">
+              <span>Mustahil (0.00)</span>
+              <span>Seimbang (0.50)</span>
+              <span>Pasti (1.00)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PANEL: PROFIL ==================== -->
+    <section id="panel-profil" class="hidden panel-section space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="bg-[#006666] px-6 py-8 text-white text-center space-y-2">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-white/15 flex items-center justify-center mb-2">
+            <i data-lucide="users" class="w-6 h-6"></i>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-wide">PROFIL</h2>
+          <p class="text-sm text-teal-50 max-w-md mx-auto">
+            Kami dari Kelompok 2 dengan Tema Kelompok adalah <span class="font-semibold text-white">Algoritma</span>.
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex items-center gap-4 p-4 rounded-xl border border-slate-200 bg-slate-50/60 hover:border-[#4d6cca]/50 transition">
+              <div class="w-12 h-12 rounded-full bg-[#4d6cca] text-white font-bold text-base flex items-center justify-center shrink-0">AP</div>
+              <div>
+                <p class="font-bold text-slate-900">Ayu Permata Sari</p>
+                <p class="text-sm font-mono text-slate-500">2310302</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-4 rounded-xl border border-slate-200 bg-slate-50/60 hover:border-[#4d6cca]/50 transition">
+              <div class="w-12 h-12 rounded-full bg-[#006666] text-white font-bold text-base flex items-center justify-center shrink-0">JU</div>
+              <div>
+                <p class="font-bold text-slate-900">Junaedi</p>
+                <p class="text-sm font-mono text-slate-500">2301686</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-4 rounded-xl border border-slate-200 bg-slate-50/60 hover:border-[#4d6cca]/50 transition">
+              <div class="w-12 h-12 rounded-full bg-indigo-600 text-white font-bold text-base flex items-center justify-center shrink-0">FI</div>
+              <div>
+                <p class="font-bold text-slate-900">Fathinah Izzati</p>
+                <p class="text-sm font-mono text-slate-500">2309706</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-4 rounded-xl border border-slate-200 bg-slate-50/60 hover:border-[#4d6cca]/50 transition">
+              <div class="w-12 h-12 rounded-full bg-sky-600 text-white font-bold text-base flex items-center justify-center shrink-0">IR</div>
+              <div>
+                <p class="font-bold text-slate-900">Indri Rahmawati</p>
+                <p class="text-sm font-mono text-slate-500">2305005</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-sm">
+            <div class="flex items-start gap-3">
+              <i data-lucide="info" class="w-5 h-5 text-[#4d6cca] shrink-0 mt-0.5"></i>
+              <p class="text-slate-600 leading-relaxed">
+                Aplikasi web ini adalah hasil konversi langsung dari aplikasi desktop Java Swing (NetBeans) pada repositori GitHub <span class="font-semibold text-slate-800">ayuprmts/MathApp</span> agar dapat dibuka dan digunakan langsung melalui browser.
+              </p>
+            </div>
+            <a href="https://github.com/ayuprmts/MathApp" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span>Buka Repo</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast pointer-events-none fixed bottom-5 right-5 z-50 opacity-0 translate-y-2 rounded-xl bg-slate-900 text-white text-sm font-medium px-4 py-2.5 shadow-lg"></div>
+
+  <script>
+    (function () {
+      // ---------- Utility helpers ----------
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-2');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2200);
+      }
+
+      function gcd(a, b) {
+        let x = Math.abs(a);
+        let y = Math.abs(b);
+        while (y !== 0) {
+          const temp = y;
+          y = x % y;
+          x = temp;
+        }
+        return x;
+      }
+
+      function formatNum(val) {
+        if (!Number.isFinite(val)) return String(val);
+        if (Math.abs(val - Math.round(val)) < 1e-9) return String(Math.round(val));
+        return Number(val.toFixed(6)).toString();
+      }
+
+      // ---------- Primary navigation ----------
+      const panels = ['algoritma', 'baris', 'probabilitas', 'profil'];
+
+      function switchMainPanel(target) {
+        panels.forEach((name) => {
+          const sec = document.getElementById('panel-' + name);
+          if (sec) sec.classList.toggle('hidden', name !== target);
+        });
+
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.nav === target);
+        });
+
+        document.querySelectorAll('.mobile-nav-btn').forEach((btn) => {
+          const isActive = btn.dataset.nav === target;
+          btn.classList.toggle('border-white', isActive);
+          btn.classList.toggle('bg-[#587ae0]', isActive);
+          btn.classList.toggle('border-transparent', !isActive);
+          btn.classList.toggle('text-blue-100', !isActive);
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.addEventListener('click', () => switchMainPanel(btn.dataset.nav));
+      });
+
+      // ---------- Sub-tabs: Algoritma ----------
+      function switchAlgoTab(target) {
+        ['bubblesort', 'euclidean', 'kuadrat'].forEach((name) => {
+          const el = document.getElementById('algo-' + name);
+          if (el) el.classList.toggle('hidden', name !== target);
+        });
+        document.querySelectorAll('[data-algo-tab]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.algoTab === target);
+        });
+      }
+
+      document.querySelectorAll('[data-algo-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => switchAlgoTab(btn.dataset.algoTab));
+      });
+
+      // ---------- Sub-tabs: Baris dan Deret ----------
+      function switchBarisTab(target) {
+        ['barisan', 'deret'].forEach((name) => {
+          const el = document.getElementById('baris-' + name);
+          if (el) el.classList.toggle('hidden', name !== target);
+        });
+        document.querySelectorAll('[data-baris-tab]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.barisTab === target);
+        });
+      }
+
+      document.querySelectorAll('[data-baris-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => switchBarisTab(btn.dataset.barisTab));
+      });
+
+      // ---------- 1. Bubble Sort ----------
+      function runBubbleSort() {
+        const raw = document.getElementById('bs-input').value.trim();
+        const order = document.getElementById('bs-order').value;
+        const errEl = document.getElementById('bs-error');
+        const outEl = document.getElementById('bs-output');
+        const totalEl = document.getElementById('bs-total');
+        const swapsEl = document.getElementById('bs-swaps');
+        const barsEl = document.getElementById('bs-bars');
+        const stepsEl = document.getElementById('bs-steps');
+
+        errEl.classList.add('hidden');
+
+        if (!raw) {
+          errEl.textContent = 'Input tidak boleh kosong. Masukkan angka yang dipisahkan dengan koma.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const parts = raw.split(',').map((s) => s.trim()).filter((s) => s.length > 0);
+        const numbers = [];
+        for (const p of parts) {
+          const parsed = Number(p);
+          if (!Number.isFinite(parsed) || !Number.isInteger(parsed)) {
+            errEl.textContent = 'Input invalid. Masukkan bilangan bulat yang dipisahkan dengan koma (contoh: 34, 12, 5).';
+            errEl.classList.remove('hidden');
+            outEl.textContent = '—';
+            totalEl.textContent = '—';
+            swapsEl.textContent = '0 swap';
+            barsEl.innerHTML = '';
+            stepsEl.innerHTML = '';
+            return;
+          }
+          numbers.push(parsed);
+        }
+
+        const arr = numbers.slice();
+        const n = arr.length;
+        let totalSwaps = 0;
+        const passLogs = [`Awal  : [${arr.join(', ')}]`];
+
+        for (let i = 0; i < n - 1; i++) {
+          let swapped = false;
+          for (let j = 0; j < n - 1 - i; j++) {
+            const shouldSwap = order === 'asc' ? arr[j] > arr[j + 1] : arr[j] < arr[j + 1];
+            if (shouldSwap) {
+              const temp = arr[j];
+              arr[j] = arr[j + 1];
+              arr[j + 1] = temp;
+              swapped = true;
+              totalSwaps++;
+            }
+          }
+          passLogs.push(`Pass ${i + 1}: [${arr.join(', ')}]`);
+          if (!swapped) break;
+        }
+
+        outEl.textContent = arr.join(', ');
+        totalEl.textContent = String(arr.length);
+        swapsEl.textContent = `${totalSwaps} swap`;
+
+        // Render bar chart (handles negative numbers gracefully)
+        const minVal = Math.min(...arr);
+        const shifted = arr.map((v) => v - Math.min(0, minVal) + 1);
+        const maxShift = Math.max(...shifted, 1);
+
+        barsEl.innerHTML = '';
+        const displayArr = arr.slice(0, 24);
+        const displayShifted = shifted.slice(0, 24);
+        displayArr.forEach((val, idx) => {
+          const pct = Math.max(12, Math.round((displayShifted[idx] / maxShift) * 100));
+          const col = document.createElement('div');
+          col.className = 'flex-1 max-w-[44px] h-full flex flex-col items-center justify-end gap-1';
+
+          const lbl = document.createElement('span');
+          lbl.className = 'text-[10px] font-bold text-slate-600';
+          lbl.textContent = String(val);
+
+          const bar = document.createElement('div');
+          bar.className = 'bar-item w-full rounded-t-md bg-gradient-to-t from-[#4d6cca] to-[#6f8eed]';
+          bar.style.height = pct + '%';
+
+          col.appendChild(lbl);
+          col.appendChild(bar);
+          barsEl.appendChild(col);
+        });
+
+        stepsEl.innerHTML = '';
+        passLogs.forEach((line, idx) => {
+          const div = document.createElement('div');
+          div.className = idx === 0
+            ? 'px-2.5 py-1.5 rounded bg-slate-100 text-slate-600'
+            : idx === passLogs.length - 1
+              ? 'px-2.5 py-1.5 rounded bg-blue-50 text-[#3b56aa] font-semibold'
+              : 'px-2.5 py-1 rounded hover:bg-slate-50';
+          div.textContent = line;
+          stepsEl.appendChild(div);
+        });
+      }
+
+      document.getElementById('form-bubblesort').addEventListener('submit', (e) => {
+        e.preventDefault();
+        runBubbleSort();
+      });
+
+      document.getElementById('bs-order').addEventListener('change', runBubbleSort);
+
+      document.getElementById('bs-random').addEventListener('click', () => {
+        const count = 6 + Math.floor(Math.random() * 4);
+        const vals = Array.from({ length: count }, () => Math.floor(Math.random() * 99) + 1);
+        document.getElementById('bs-input').value = vals.join(', ');
+        runBubbleSort();
+        showToast('Angka acak dibuat & diurutkan');
+      });
+
+      document.getElementById('bs-clear').addEventListener('click', () => {
+        document.getElementById('bs-input').value = '';
+        document.getElementById('bs-output').textContent = '—';
+        document.getElementById('bs-total').textContent = '—';
+        document.getElementById('bs-swaps').textContent = '0 swap';
+        document.getElementById('bs-bars').innerHTML = '';
+        document.getElementById('bs-steps').innerHTML = '';
+        document.getElementById('bs-error').classList.add('hidden');
+      });
+
+      // ---------- 2. Algoritma Euclidean ----------
+      function runEuclidean() {
+        const rawA = document.getElementById('euc-a').value.trim();
+        const rawB = document.getElementById('euc-b').value.trim();
+        const errEl = document.getElementById('euc-error');
+        const outA = document.getElementById('euc-out-a');
+        const outB = document.getElementById('euc-out-b');
+        const outRes = document.getElementById('euc-output');
+        const stepsEl = document.getElementById('euc-steps');
+
+        errEl.classList.add('hidden');
+
+        if (rawA === '' || rawB === '') {
+          errEl.textContent = 'Masukkan kedua bilangan bulat terlebih dahulu.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const a = Number(rawA);
+        const b = Number(rawB);
+        if (!Number.isInteger(a) || !Number.isInteger(b)) {
+          errEl.textContent = 'Kedua nilai harus berupa bilangan bulat.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        let x = Math.abs(a);
+        let y = Math.abs(b);
+        const logs = [];
+
+        if (x === 0 && y === 0) {
+          errEl.textContent = 'FPB dari 0 dan 0 tidak terdefinisi.';
+          errEl.classList.remove('hidden');
+          outRes.textContent = '—';
+          stepsEl.innerHTML = '';
+          return;
+        }
+
+        while (y !== 0) {
+          const q = Math.floor(x / y);
+          const r = x % y;
+          logs.push(`${x} = ${y} × ${q} + ${r}`);
+          x = y;
+          y = r;
+        }
+
+        outA.textContent = String(a);
+        outB.textContent = String(b);
+        outRes.textContent = String(x);
+
+        stepsEl.innerHTML = '';
+        logs.forEach((line, idx) => {
+          const row = document.createElement('div');
+          row.className = idx === logs.length - 1
+            ? 'px-3 py-1.5 rounded bg-blue-50 text-[#3b56aa] font-semibold'
+            : 'px-3 py-1.5 rounded bg-slate-50 text-slate-700';
+          row.textContent = `Langkah ${idx + 1}: ${line}`;
+          stepsEl.appendChild(row);
+        });
+      }
+
+      document.getElementById('form-euclidean').addEventListener('submit', (e) => {
+        e.preventDefault();
+        runEuclidean();
+      });
+
+      document.getElementById('euc-clear').addEventListener('click', () => {
+        document.getElementById('euc-a').value = '';
+        document.getElementById('euc-b').value = '';
+        document.getElementById('euc-out-a').textContent = '—';
+        document.getElementById('euc-out-b').textContent = '—';
+        document.getElementById('euc-output').textContent = '—';
+        document.getElementById('euc-steps').innerHTML = '';
+        document.getElementById('euc-error').classList.add('hidden');
+      });
+
+      // ---------- 3. Mencari Kuadrat ----------
+      function runKuadrat() {
+        const raw = document.getElementById('sq-input').value.trim();
+        const errEl = document.getElementById('sq-error');
+        const outN = document.getElementById('sq-out-n');
+        const outRes = document.getElementById('sq-output');
+        const formulaEl = document.getElementById('sq-formula');
+
+        errEl.classList.add('hidden');
+
+        if (raw === '') {
+          errEl.textContent = 'Masukkan sebuah angka terlebih dahulu.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const n = Number(raw);
+        if (!Number.isFinite(n)) {
+          errEl.textContent = 'Input tidak valid. Masukkan angka yang benar.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const hasil = n * n;
+        outN.textContent = formatNum(n);
+        outRes.textContent = formatNum(hasil);
+        formulaEl.textContent = `${formatNum(n)}² = (${formatNum(n)}) × (${formatNum(n)}) = ${formatNum(hasil)}`;
+      }
+
+      document.getElementById('form-kuadrat').addEventListener('submit', (e) => {
+        e.preventDefault();
+        runKuadrat();
+      });
+
+      document.getElementById('sq-clear').addEventListener('click', () => {
+        document.getElementById('sq-input').value = '';
+        document.getElementById('sq-out-n').textContent = '—';
+        document.getElementById('sq-output').textContent = '—';
+        document.getElementById('sq-formula').textContent = '—';
+        document.getElementById('sq-error').classList.add('hidden');
+      });
+
+      // ---------- 4. Baris Aritmatika ----------
+      function runBarisan() {
+        const rawA = document.getElementById('br-a').value.trim();
+        const rawB = document.getElementById('br-b').value.trim();
+        const rawN = document.getElementById('br-n').value.trim();
+        const errEl = document.getElementById('br-error');
+        const outEl = document.getElementById('br-output');
+        const lastEl = document.getElementById('br-last');
+        const formulaEl = document.getElementById('br-formula');
+        const chipsEl = document.getElementById('br-chips');
+
+        errEl.classList.add('hidden');
+
+        if (rawA === '' || rawB === '' || rawN === '') {
+          errEl.textContent = 'Input tidak valid. Lengkapi nilai a, b, dan n.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const a = Number(rawA);
+        const b = Number(rawB);
+        const n = Number(rawN);
+
+        if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isInteger(n) || n <= 0) {
+          errEl.textContent = 'Jumlah elemen (n) harus berupa bilangan bulat lebih dari 0.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        if (n > 500) {
+          errEl.textContent = 'Maksimal jumlah elemen yang ditampilkan adalah 500.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const terms = [];
+        for (let i = 0; i < n; i++) {
+          terms.push(a + i * b);
+        }
+        const un = terms[terms.length - 1];
+
+        outEl.textContent = terms.map(formatNum).join(', ');
+        lastEl.textContent = formatNum(un);
+        formulaEl.textContent = `U${n} = ${formatNum(a)} + (${n} − 1) × ${formatNum(b)}`;
+
+        chipsEl.innerHTML = '';
+        terms.slice(0, 20).forEach((val, idx) => {
+          const chip = document.createElement('span');
+          chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700';
+          chip.innerHTML = `<span class="text-slate-400">U${idx + 1}</span><span class="font-bold text-slate-900">${formatNum(val)}</span>`;
+          chipsEl.appendChild(chip);
+        });
+        if (terms.length > 20) {
+          const more = document.createElement('span');
+          more.className = 'inline-flex items-center px-2.5 py-1 rounded-lg bg-blue-50 text-xs font-semibold text-[#3b56aa]';
+          more.textContent = `+${terms.length - 20} suku lainnya`;
+          chipsEl.appendChild(more);
+        }
+      }
+
+      document.getElementById('form-barisan').addEventListener('submit', (e) => {
+        e.preventDefault();
+        runBarisan();
+      });
+
+      document.getElementById('br-clear').addEventListener('click', () => {
+        document.getElementById('br-a').value = '';
+        document.getElementById('br-b').value = '';
+        document.getElementById('br-n').value = '';
+        document.getElementById('br-output').textContent = '—';
+        document.getElementById('br-last').textContent = '—';
+        document.getElementById('br-formula').textContent = '—';
+        document.getElementById('br-chips').innerHTML = '';
+        document.getElementById('br-error').classList.add('hidden');
+      });
+
+      // ---------- 5. Deret Aritmatika ----------
+      function runDeret() {
+        const rawA = document.getElementById('dr-a').value.trim();
+        const rawB = document.getElementById('dr-b').value.trim();
+        const rawN = document.getElementById('dr-n').value.trim();
+        const errEl = document.getElementById('dr-error');
+        const outEl = document.getElementById('dr-output');
+        const sumEl = document.getElementById('dr-sum');
+        const formulaEl = document.getElementById('dr-formula');
+
+        errEl.classList.add('hidden');
+
+        if (rawA === '' || rawB === '' || rawN === '') {
+          errEl.textContent = 'Input tidak valid. Lengkapi nilai a, b, dan n.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const a = Number(rawA);
+        const b = Number(rawB);
+        const n = Number(rawN);
+
+        if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isInteger(n) || n <= 0) {
+          errEl.textContent = 'Jumlah elemen (n) harus berupa bilangan bulat lebih dari 0.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        if (n > 500) {
+          errEl.textContent = 'Maksimal jumlah elemen yang dihitung adalah 500.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const terms = [];
+        let sum = 0;
+        for (let i = 0; i < n; i++) {
+          const val = a + i * b;
+          terms.push(val);
+          sum += val;
+        }
+        const un = terms[terms.length - 1];
+
+        outEl.textContent = terms.map(formatNum).join(' + ');
+        sumEl.textContent = formatNum(sum);
+        formulaEl.textContent = `S${n} = ${n}/2 × (${formatNum(a)} + ${formatNum(un)}) = ${formatNum(sum)}`;
+      }
+
+      document.getElementById('form-deret').addEventListener('submit', (e) => {
+        e.preventDefault();
+        runDeret();
+      });
+
+      document.getElementById('dr-clear').addEventListener('click', () => {
+        document.getElementById('dr-a').value = '';
+        document.getElementById('dr-b').value = '';
+        document.getElementById('dr-n').value = '';
+        document.getElementById('dr-output').textContent = '—';
+        document.getElementById('dr-sum').textContent = '—';
+        document.getElementById('dr-formula').textContent = '—';
+        document.getElementById('dr-error').classList.add('hidden');
+      });
+
+      // ---------- 6. Probabilitas ----------
+      function runProbabilitas() {
+        const rawK = document.getElementById('pr-kejadian').value.trim();
+        const rawP = document.getElementById('pr-percobaan').value.trim();
+        const errEl = document.getElementById('pr-error');
+        const outEl = document.getElementById('pr-output');
+        const pctEl = document.getElementById('pr-percent');
+        const fracEl = document.getElementById('pr-fraction');
+        const barEl = document.getElementById('pr-bar');
+        const scaleEl = document.getElementById('pr-label-scale');
+
+        errEl.classList.add('hidden');
+
+        if (rawK === '' || rawP === '') {
+          errEl.textContent = 'Input tidak valid. Masukkan jumlah kejadian dan percobaan.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const kejadian = Number(rawK);
+        const percobaan = Number(rawP);
+
+        if (!Number.isInteger(kejadian) || !Number.isInteger(percobaan) || percobaan <= 0 || kejadian < 0 || kejadian > percobaan) {
+          errEl.textContent = 'Input tidak valid. Pastikan percobaan > 0 dan 0 ≤ kejadian ≤ percobaan.';
+          errEl.classList.remove('hidden');
+          outEl.textContent = '—';
+          pctEl.textContent = '—';
+          fracEl.textContent = '—';
+          barEl.style.width = '0%';
+          scaleEl.textContent = '0% — 100%';
+          return;
+        }
+
+        const prob = kejadian / percobaan;
+        const pct = prob * 100;
+        const divisor = gcd(kejadian, percobaan);
+        const simpNum = divisor > 0 ? kejadian / divisor : kejadian;
+        const simpDen = divisor > 0 ? percobaan / divisor : percobaan;
+
+        outEl.textContent = prob.toFixed(2);
+        pctEl.textContent = pct.toFixed(1) + '%';
+        fracEl.textContent = kejadian === 0 ? '0' : `${simpNum}/${simpDen}`;
+        barEl.style.width = pct.toFixed(1) + '%';
+        scaleEl.textContent = `${pct.toFixed(1)}% (${prob.toFixed(2)})`;
+      }
+
+      document.getElementById('form-probabilitas').addEventListener('submit', (e) => {
+        e.preventDefault();
+        runProbabilitas();
+      });
+
+      document.getElementById('pr-clear').addEventListener('click', () => {
+        document.getElementById('pr-kejadian').value = '';
+        document.getElementById('pr-percobaan').value = '';
+        document.getElementById('pr-output').textContent = '—';
+        document.getElementById('pr-percent').textContent = '—';
+        document.getElementById('pr-fraction').textContent = '—';
+        document.getElementById('pr-bar').style.width = '0%';
+        document.getElementById('pr-label-scale').textContent = '0% — 100%';
+        document.getElementById('pr-error').classList.add('hidden');
+      });
+
+      // ---------- Initialize icons & default sample outputs ----------
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      runBubbleSort();
+      runEuclidean();
+      runKuadrat();
+      runBarisan();
+      runDeret();
+      runProbabilitas();
+    })();
+  </script>
+</body>
+</html>
